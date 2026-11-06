@@ -295,6 +295,11 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
         var(--surface);
 }
 .project.featured h3 { font-size: 1.6rem; }
+.project.showcase { grid-column: 1 / -1; flex-direction: row; padding: 0; overflow: hidden; }
+.showcase-media { display: block; flex: 1.35; min-width: 0; }
+.showcase-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.showcase-body { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 1.6rem; }
+.project.showcase h3 { font-size: 1.6rem; }
 .project-meta { font: 500 .75rem var(--font-mono); color: var(--accent); letter-spacing: .06em; text-transform: uppercase; margin-bottom: .75rem !important; }
 .project p:not(.project-meta) { flex: 1; }
 .links { display: flex; gap: 1rem; margin-top: 1.25rem; }
@@ -430,6 +435,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 @media (max-width: 560px) {
     .traits, .life-grid, .project-grid { grid-template-columns: 1fr; }
     .project.featured { grid-column: auto; }
+    .project.showcase { flex-direction: column; }
+    .showcase-media img { height: auto; aspect-ratio: 16 / 9; }
     .stats dt { font-size: 1.8rem; }
     .creds li { flex-direction: column; gap: .25rem; }
     .lang button { padding: .38rem .5rem; }

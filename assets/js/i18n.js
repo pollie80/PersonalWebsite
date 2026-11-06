@@ -9,6 +9,7 @@ window.I18N = {
         'ui.menu': 'Tahua',
         'ui.live': 'Tirohia',
         'ui.code': 'Waehere',
+        'ui.play': 'Tākaro',
         'ui.top': 'Hoki ki runga ↑',
 
         'nav.about': 'Mōku',
@@ -69,6 +70,7 @@ window.I18N = {
 
         'projects.kicker': 'Kaupapa',
         'projects.title': 'Ngā mea i hanga e au hei ngahau',
+        'p.longlight': 'He kēmu hī ika mārie: ngā tōnga rā kua peitatia, te hīkoi ki te poti, me te pia i te pito o te wāpu. Tukuna he hononga, ā, ka noho tahi te tokowaru ki te whanga kotahi, i te wā tonu. He mea hanga ki te waehere ngā toi katoa. Me tākaro i runga rorohiko, ki a Chrome, ki a Edge rānei.',
         'p.helpful': 'He taupānga papamahi iti, ka whakatika ia tētahi raru motuhake: he tohu karanga, he mita pūhiko mō te pūrere tākaro, he mita whakamahinga. Kāore he tūmau, kāore he pūkete, kāore he utu ohaurunga.',
         'p.wordle': 'Ka whakaoti i a Wordle me te kore titiro ki te whakautu. I tīmata hei hōtuhi Python, kei te ipurangi ināianei.',
         'p.worst': 'He tika tonu te ingoa. He kēmu tino kino, ka huri anō hei mea whakamiharo. Pea.',
@@ -118,6 +120,7 @@ window.I18N = {
         'ui.menu': 'Kieslys',
         'ui.live': 'Regstreeks',
         'ui.code': 'Kode',
+        'ui.play': 'Speel',
         'ui.top': 'Terug na bo ↑',
 
         'nav.about': 'Oor my',
@@ -178,6 +181,7 @@ window.I18N = {
 
         'projects.kicker': 'Projekte',
         'projects.title': 'Goed wat ek vir die lekker gebou het',
+        'p.longlight': '’n Rustige visvangspeletjie met geverfde sonsondergange, ’n stappie na die boot en ’n bier aan die punt van die pier. Stuur ’n skakel en tot agt van julle deel dieselfde baai, regstreeks. Al die kuns is in kode gemaak. Speel op ’n rekenaar in Chrome of Edge.',
         'p.helpful': 'Klein rekenaarhulpmiddels wat elk een spesifieke irritasie oplos: ’n oproepstatus-kenteken, ’n battery-aanwyser vir die spelbeheerder, ’n gebruiksmeter vir die kieslysbalk. Geen bedieners, geen rekeninge, geen intekeninge nie.',
         'p.wordle': 'Kraak Wordle sonder om na die antwoord te loer. Het as ’n Python-skrip begin, woon nou op die web.',
         'p.worst': 'Presies wat op die blik staan. Speletjies so sleg dat hulle weer geniaal word. Glo.',
