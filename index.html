@@ -306,10 +306,22 @@
                 <h2 class="reveal" data-i18n="photos.title">Places I've wandered</h2>
                 <p class="section-lede reveal" data-i18n="photos.lede">All shot on my phone. Hover for full colour, or tap to open.</p>
 
-                <div class="gallery">
+                <div class="gallery" id="gallery">
                     <button type="button" class="shot wide reveal" data-full="assets/img/concert.jpg">
                         <img src="assets/img/concert.jpg" alt="Stadium concert stage lit by red lasers and a huge swirling blue screen" loading="lazy">
                         <span class="cap" data-i18n="photos.concert">Concerts: Ed Sheeran, The 1975, The Chainsmokers</span>
+                    </button>
+                    <button type="button" class="shot reveal" data-full="assets/img/big-ben.jpg">
+                        <img src="assets/img/big-ben.jpg" alt="Big Ben's clock tower rising into a streaky blue sky" loading="lazy" style="object-position: center 45%">
+                        <span class="cap" data-i18n="photos.bigBen">Big Ben, London</span>
+                    </button>
+                    <button type="button" class="shot reveal" data-full="assets/img/kyoto-torii.jpg">
+                        <img src="assets/img/kyoto-torii.jpg" alt="Orange torii gates on a forest path among autumn trees" loading="lazy" style="object-position: center 72%">
+                        <span class="cap" data-i18n="photos.kyotoTorii">Torii gates, Kyoto, Japan</span>
+                    </button>
+                    <button type="button" class="shot wide reveal" data-full="assets/img/milford.jpg">
+                        <img src="assets/img/milford.jpg" alt="Gravel riverbank leading to steep green mountains under a blue sky" loading="lazy" style="object-position: center 57%">
+                        <span class="cap" data-i18n="photos.milford">Milford Sound, New Zealand</span>
                     </button>
                     <button type="button" class="shot reveal" data-full="assets/img/sunset.jpg">
                         <img src="assets/img/sunset.jpg" alt="Orange sun setting over a rocky bay from a sandy beach" loading="lazy">
@@ -319,9 +331,13 @@
                         <img src="assets/img/plitvice.jpg" alt="Waterfalls pouring into turquoise lakes surrounded by forest" loading="lazy">
                         <span class="cap" data-i18n="photos.plitvice">Plitvice Lakes, Croatia</span>
                     </button>
-                    <button type="button" class="shot reveal" data-full="assets/img/split.jpg">
-                        <img src="assets/img/split.jpg" alt="Terracotta rooftops of a harbour city under mountains and blue sky" loading="lazy">
-                        <span class="cap" data-i18n="photos.split">Split, Croatia</span>
+                    <button type="button" class="shot wide reveal" data-full="assets/img/phuket.jpg">
+                        <img src="assets/img/phuket.jpg" alt="Orange sunset over the sea from an infinity pool" loading="lazy" style="object-position: center 72%">
+                        <span class="cap" data-i18n="photos.phuket">Phuket, Thailand</span>
+                    </button>
+                    <button type="button" class="shot reveal" data-full="assets/img/kyoto-maples.jpg">
+                        <img src="assets/img/kyoto-maples.jpg" alt="Path through red and orange maple trees with fallen leaves" loading="lazy" style="object-position: center 40%">
+                        <span class="cap" data-i18n="photos.kyotoMaples">Autumn leaves, Kyoto, Japan</span>
                     </button>
                     <button type="button" class="shot reveal" data-full="assets/img/hvar.jpg">
                         <img src="assets/img/hvar.jpg" alt="Stone waterfront with a bell tower and a small boat in clear blue water" loading="lazy">
@@ -335,6 +351,10 @@
                         <img src="assets/img/milos.jpg" alt="White volcanic rock arches over deep turquoise sea" loading="lazy">
                         <span class="cap" data-i18n="photos.milos">Sarakiniko, Milos, Greece</span>
                     </button>
+                    <button type="button" class="shot wide reveal" data-full="assets/img/split.jpg">
+                        <img src="assets/img/split.jpg" alt="Terracotta rooftops of a harbour city under mountains and blue sky" loading="lazy" style="object-position: center 76%">
+                        <span class="cap" data-i18n="photos.split">Split, Croatia</span>
+                    </button>
                     <button type="button" class="shot wide reveal" data-full="assets/img/philippines.jpg">
                         <img src="assets/img/philippines.jpg" alt="Infinity pool above a white-sand beach lined with palm trees and turquoise sea" loading="lazy" style="object-position: center 62%">
                         <span class="cap" data-i18n="photos.philippines">The Philippines</span>
@@ -346,6 +366,12 @@
                     <button type="button" class="shot reveal" data-full="assets/img/bali-quads.jpg">
                         <img src="assets/img/bali-quads.jpg" alt="Line of red quad bikes riding beside a river towards a waterfall in a jungle gorge" loading="lazy">
                         <span class="cap" data-i18n="photos.baliQuads">Quad biking to a waterfall, Bali</span>
+                    </button>
+                </div>
+                <div class="gallery-more" hidden>
+                    <button type="button" class="btn btn-ghost" id="morePhotos" aria-controls="gallery" aria-expanded="false">
+                        <span class="when-closed" data-i18n="photos.more">Show more photos</span>
+                        <span class="when-open" data-i18n="photos.fewer">Show fewer photos</span>
                     </button>
                 </div>
             </div>

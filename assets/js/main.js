@@ -126,6 +126,21 @@
         document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
     }
 
+    /* ---------- Show more photos ---------- */
+    // Without JS the whole gallery stays visible and the button stays hidden
+    var gallery = document.getElementById('gallery');
+    var moreBtn = document.getElementById('morePhotos');
+    gallery.classList.add('collapsed');
+    moreBtn.parentNode.hidden = false;
+    moreBtn.addEventListener('click', function () {
+        var shots = Array.prototype.slice.call(gallery.querySelectorAll('.shot'));
+        var firstNew = shots.find(function (s) { return s.offsetParent === null; });
+        var collapsed = gallery.classList.toggle('collapsed');
+        moreBtn.setAttribute('aria-expanded', String(!collapsed));
+        if (collapsed) moreBtn.scrollIntoView({ block: 'center', behavior: 'instant' });
+        else if (firstNew) firstNew.focus({ preventScroll: true });
+    });
+
     /* ---------- Photo lightbox ---------- */
     var lightbox = document.getElementById('lightbox');
     if (lightbox && typeof lightbox.showModal === 'function') {

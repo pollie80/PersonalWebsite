@@ -46,3 +46,12 @@ test "the copied label goes away" {
     assert notify(mut s, .Timeout(REQ_COPIED), mut c)
     assert !html_of(s).contains("Copied!")
 }
+
+test "the photo button shows and hides the rest of the gallery" {
+    let s = State.start("")
+    let c = web.Cmds.new<Msg>()
+    assert html_of(s).contains("gallery collapsed")
+    assert on(mut s, .TogglePhotos, web.Event.empty(), mut c)
+    assert !html_of(s).contains("gallery collapsed")
+    assert html_of(s).contains("Show fewer photos")
+}

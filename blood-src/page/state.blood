@@ -19,6 +19,7 @@ pub enum Msg {
     ToggleMenu
     CloseMenu
     MenuKey
+    TogglePhotos
     OpenPhoto(u8)
     CopyEmail
 }
@@ -28,6 +29,7 @@ pub struct State {
     pub lang: Lang
     pub light: bool
     pub menu: bool
+    pub all_photos: bool
     pub photo: u8
     pub copied: bool
 }
@@ -38,7 +40,7 @@ priv const REQ_THEME: u32 = 2
 priv const REQ_COPIED: u32 = 3
 
 pub fn State.start(_saved: str) -> State {
-    State { lang: .En, light: false, menu: false, photo: 0, copied: false }
+    State { lang: .En, light: false, menu: false, all_photos: false, photo: 0, copied: false }
 }
 
 /// Asks the browser for the language and theme saved by either version of the site.
@@ -73,6 +75,7 @@ pub fn on(mut s: State, move msg: Msg, ev: web.Event, mut c: web.Cmds<Msg>) -> b
             if !s.menu || web.KeyEvent.parse(ev.value).key != "Escape" { return false }
             s.menu = false
         }
+        .TogglePhotos => s.all_photos = !s.all_photos,
         .OpenPhoto(i) => s.photo = i,
         .CopyEmail => {
             s.copied = true

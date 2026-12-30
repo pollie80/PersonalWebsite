@@ -16,12 +16,17 @@ priv struct Photo {
 priv fn photos() -> Vec<Photo> {
     [
         Photo { file: "concert", key: "photos.concert", alt: "Stadium concert stage lit by red lasers and a huge swirling blue screen", wide: true },
+        Photo { file: "big-ben", key: "photos.bigBen", alt: "Big Ben's clock tower rising into a streaky blue sky", style: "object-position: center 45%" },
+        Photo { file: "kyoto-torii", key: "photos.kyotoTorii", alt: "Orange torii gates on a forest path among autumn trees", style: "object-position: center 72%" },
+        Photo { file: "milford", key: "photos.milford", alt: "Gravel riverbank leading to steep green mountains under a blue sky", wide: true, style: "object-position: center 57%" },
         Photo { file: "sunset", key: "photos.sunset", alt: "Orange sun setting over a rocky bay from a sandy beach" },
         Photo { file: "plitvice", key: "photos.plitvice", alt: "Waterfalls pouring into turquoise lakes surrounded by forest" },
-        Photo { file: "split", key: "photos.split", alt: "Terracotta rooftops of a harbour city under mountains and blue sky" },
+        Photo { file: "phuket", key: "photos.phuket", alt: "Orange sunset over the sea from an infinity pool", wide: true, style: "object-position: center 72%" },
+        Photo { file: "kyoto-maples", key: "photos.kyotoMaples", alt: "Path through red and orange maple trees with fallen leaves", style: "object-position: center 40%" },
         Photo { file: "hvar", key: "photos.hvar", alt: "Stone waterfront with a bell tower and a small boat in clear blue water" },
         Photo { file: "naxos", key: "photos.naxos", alt: "Ancient marble doorway silhouetted against a pastel sunset sky" },
         Photo { file: "milos", key: "photos.milos", alt: "White volcanic rock arches over deep turquoise sea" },
+        Photo { file: "split", key: "photos.split", alt: "Terracotta rooftops of a harbour city under mountains and blue sky", wide: true, style: "object-position: center 76%" },
         Photo { file: "philippines", key: "photos.philippines", alt: "Infinity pool above a white-sand beach lined with palm trees and turquoise sea", wide: true, style: "object-position: center 62%" },
         Photo { file: "bali-temple", key: "photos.baliTemple", alt: "Tian in a green sarong in front of a carved stone temple gate", style: "object-position: center 60%" },
         Photo { file: "bali-quads", key: "photos.baliQuads", alt: "Line of red quad bikes riding beside a river towards a waterfall in a jungle gorge" },
@@ -389,7 +394,8 @@ priv fn draw_photos(s: State, mut v: web.View<Msg>) {
         heading(l, "photos", mut v)
         v.p { v => v.class("section-lede"); say(l, "photos.lede", mut v) }
         v.div { v =>
-            v.class("gallery")
+            v.class(if s.all_photos { "gallery" } else { "gallery collapsed" })
+            v.id("gallery")
             for i in 0..all.len() {
                 let p = all[i]
                 v.button { v =>
@@ -403,6 +409,17 @@ priv fn draw_photos(s: State, mut v: web.View<Msg>) {
                     }
                     v.span { v => v.class("cap"); say(l, p.key, mut v) }
                 }
+            }
+        }
+        v.div { v =>
+            v.class("gallery-more")
+            v.button { v =>
+                v.type_attr("button")
+                v.class("btn btn-ghost")
+                v.aria("controls", "gallery")
+                v.aria("expanded", if s.all_photos { "true" } else { "false" })
+                v.on_click(.TogglePhotos)
+                say(l, if s.all_photos { "photos.fewer" } else { "photos.more" }, mut v)
             }
         }
         let open = all[s.photo.to_u64()]
