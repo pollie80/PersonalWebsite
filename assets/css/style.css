@@ -271,8 +271,10 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
 }
 
-/* Skills */
-.skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 3.5rem; }
+/* AI at work + skills */
+.agent-grid, .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.skill-grid { margin-bottom: 3.5rem; }
+.skill-grid .span { grid-column: 1 / -1; }
 .skill-grid h3 { margin-bottom: 1rem; }
 .subhead { font-size: 1.5rem; margin-bottom: 1.25rem; }
 .creds { display: grid; gap: .75rem; }
@@ -427,7 +429,7 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
     }
     .nav.open { opacity: 1; transform: none; pointer-events: auto; }
     .nav a { padding: .8rem 1rem; border-radius: 10px; font-size: 1rem; }
-    .skill-grid { grid-template-columns: 1fr; }
+    .agent-grid, .skill-grid { grid-template-columns: 1fr; }
     .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; }
     .lb-close { top: .5rem; right: .5rem; }
 }

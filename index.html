@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tian Welgemoed | Software Engineer</title>
-    <meta name="description" content="Tian Welgemoed: a goal-driven software engineer in Aotearoa New Zealand who's properly onto it.">
+    <meta name="description" content="Tian Welgemoed: a software engineer in Aotearoa New Zealand who builds AI agents that other engineers use on real work.">
     <meta property="og:title" content="Tian Welgemoed | Software Engineer">
-    <meta property="og:description" content="Goal-driven software engineer. Onto it, easy to work with, and good for a laugh.">
-    <meta property="og:image" content="assets/img/forest.jpg">
+    <meta property="og:description" content="Software engineer who builds AI agents people use on real work. Onto it, easy to work with, and good for a laugh.">
+    <meta property="og:image" content="https://pollie80.github.io/PersonalWebsite/assets/img/forest.jpg">
     <meta name="color-scheme" content="dark light">
     <meta name="theme-color" content="#0a0d0c">
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -39,6 +39,7 @@
             <nav class="nav" id="nav" aria-label="Primary">
                 <a href="#about" data-i18n="nav.about">About</a>
                 <a href="#work" data-i18n="nav.work">Experience</a>
+                <a href="#ai" data-i18n="nav.ai">AI</a>
                 <a href="#skills" data-i18n="nav.skills">Skills</a>
                 <a href="#projects" data-i18n="nav.projects">Projects</a>
                 <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -69,8 +70,8 @@
                 <p class="kicker"><span class="dot"></span> <span data-i18n="hero.status">Software engineer · Aotearoa NZ</span></p>
                 <h1 class="hero-title" data-i18n-html="hero.title">Kia ora, I'm <span class="name">Tian</span>.</h1>
                 <p class="say"><span data-i18n="hero.say">Pronounced</span> <span class="phon" lang="en">/ tee-ahn /</span></p>
-                <p class="hero-role" data-i18n="hero.role">Software engineer who's properly onto it.</p>
-                <p class="hero-lede" data-i18n="hero.lede">I build fast, reliable search systems at Trade Me, keep the pager quiet, and make stand-up a bit funnier. Goal-driven, easy to work with, and always keen to learn the next thing.</p>
+                <p class="hero-role" data-i18n="hero.role">Software engineer who builds AI agents, and is properly onto it.</p>
+                <p class="hero-lede" data-i18n="hero.lede">I build AI agents that other engineers use on real work, ship features for car buyers and dealers at Trade Me, and make stand-up a bit funnier. Goal-driven, easy to work with, and always keen to learn the next thing.</p>
                 <div class="cta">
                     <a class="btn btn-primary" href="#projects" data-i18n="hero.cta1">See what I've built</a>
                     <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta2">Say kia ora</a>
@@ -87,14 +88,14 @@
 
                 <div class="about-grid">
                     <div class="about-copy reveal">
-                        <p data-i18n="about.p1">I'm a software engineer in Aotearoa New Zealand with a first-class honours degree and a soft spot for clean, efficient code. I've been hooked on programming since I was 14. Back then it was Scratch; now it's search platforms in the cloud.</p>
+                        <p data-i18n="about.p1">I'm a software engineer in Aotearoa New Zealand with a first-class honours degree and a soft spot for clean, efficient code. I've been hooked on programming since I was 14. Back then it was Scratch; now it's AI agents and services in the cloud.</p>
                         <p data-i18n="about.p2">People tend to describe me as “onto it”. I like setting a goal, owning it end to end and getting it over the line, ideally with a few laughs along the way. I can explain tech without the jargon, and I'm usually the one who remembers why that decision was made.</p>
                     </div>
 
                     <dl class="stats reveal">
                         <div><dt>1<sup>st</sup></dt><dd data-i18n="stat.honours">Class Honours in Software Engineering</dd></div>
                         <div><dt>2×</dt><dd data-i18n="stat.dean">Dean's List, Faculty of Engineering</dd></div>
-                        <div><dt>2</dt><dd data-i18n="stat.certs">Google Cloud certifications</dd></div>
+                        <div><dt>4×</dt><dd data-i18n="stat.incident">Incident commander on live systems</dd></div>
                         <div><dt>14</dt><dd data-i18n="stat.age">The age I wrote my first code</dd></div>
                     </dl>
                 </div>
@@ -132,9 +133,15 @@
 
                 <ol class="timeline">
                     <li class="reveal">
-                        <span class="when">2022 · <span data-i18n="work.now">now</span></span>
+                        <span class="when">2026 · <span data-i18n="work.now">now</span></span>
+                        <h3><span data-i18n="work.motors.role">Full Stack Developer</span> <span class="at">@ Trade Me</span></h3>
+                        <p data-i18n="work.motors.d">Motors team. I build features for car buyers and for the dealers who sell to them. Shipped a new search filter across API, website and analytics within five weeks of joining, after running 130 test cases on the shared code it touched.</p>
+                        <ul class="tags"><li>C# / .NET</li><li>TypeScript</li><li>Angular</li><li>GCP</li><li>Claude Code</li></ul>
+                    </li>
+                    <li class="reveal">
+                        <span class="when">2022 · 2026</span>
                         <h3><span data-i18n="work.1.role">Software Engineer</span> <span class="at">@ Trade Me</span></h3>
-                        <p data-i18n="work.1.d">Search Platform team. I own cross-team components, sit on the on-call roster, and ship C#/.NET services on GCP and AWS with Terraform. Started as an intern, now an intermediate.</p>
+                        <p data-i18n="work.1.d">Started as an intern, then spent three and a half years on the Search Platform team. Halved a search cluster and cut its data server cost by 49% with no downtime, and ran two production failovers with a teammate that users didn't notice. On call since 2024.</p>
                         <ul class="tags"><li>C# / .NET</li><li>GCP</li><li>AWS</li><li>Terraform</li><li>OpenSearch</li><li>New Relic</li><li>Splunk</li></ul>
                     </li>
                     <li class="reveal">
@@ -158,6 +165,34 @@
             </div>
         </section>
 
+        <!-- AI at work -->
+        <section class="section" id="ai">
+            <div class="wrap">
+                <p class="kicker reveal" data-i18n="ai.kicker">AI at work</p>
+                <h2 class="reveal" data-i18n="ai.title">Agents, with a human in charge</h2>
+                <p class="section-lede reveal" data-i18n="ai.lede">Built with Claude Code at Trade Me. The code stays there, but here's what they do.</p>
+
+                <div class="agent-grid">
+                    <article class="card reveal">
+                        <h3 data-i18n="ai.1.t">Ticket to production</h3>
+                        <p data-i18n="ai.1.d">Takes a ticket from plan to production. A person approves at three points, and it keeps evidence at every step. I've run 10 tickets through it and 8 shipped. Teammates use it too.</p>
+                    </article>
+                    <article class="card reveal">
+                        <h3 data-i18n="ai.2.t">Alert detective</h3>
+                        <p data-i18n="ai.2.d">When an alert goes off, several agents search the docs, code, monitoring and logs at once for the person on call. After a false alarm, I taught it to question the alert first.</p>
+                    </article>
+                    <article class="card reveal">
+                        <h3 data-i18n="ai.3.t">Failed-update fixer</h3>
+                        <p data-i18n="ai.3.d">Works out why an update failed before it retries anything, then reports before and after. The search team uses it on real alerts.</p>
+                    </article>
+                    <article class="card reveal">
+                        <h3 data-i18n="ai.4.t">My house rules</h3>
+                        <p data-i18n="ai.4.d">A person approves the plan, the code and the final test. Facts come from tools, never from memory. Agents can read freely, must ask before they write, and can't delete.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
         <!-- Skills -->
         <section class="section" id="skills">
             <div class="wrap">
@@ -165,6 +200,10 @@
                 <h2 class="reveal" data-i18n="skills.title">The toolbox</h2>
 
                 <div class="skill-grid">
+                    <div class="card span reveal">
+                        <h3 data-i18n="skills.ai">AI engineering</h3>
+                        <ul class="tags"><li>Claude Code</li><li>Skills &amp; plugins</li><li>Subagents</li><li>Hooks</li><li>MCP</li><li>Guardrails</li><li>Human approval</li><li>Semantic search</li></ul>
+                    </div>
                     <div class="card reveal">
                         <h3 data-i18n="skills.lang">Languages</h3>
                         <ul class="tags"><li>C#</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>Java</li><li>SQL</li><li>HTML / CSS</li></ul>
@@ -179,14 +218,14 @@
                     </div>
                     <div class="card reveal">
                         <h3 data-i18n="skills.data">Data &amp; frameworks</h3>
-                        <ul class="tags"><li>.NET</li><li>React</li><li>PostgreSQL</li><li>OpenSearch</li><li>Firebase</li></ul>
+                        <ul class="tags"><li>.NET</li><li>Angular</li><li>React</li><li>OpenSearch</li><li>PostgreSQL</li><li>SQL Server</li><li>Redis</li></ul>
                     </div>
                 </div>
 
                 <h3 class="subhead reveal" data-i18n="skills.creds">Credentials</h3>
                 <ul class="creds">
+                    <li class="reveal"><span class="badge">2026</span> <span data-i18n="cred.award">Te Kotahitanga Award at Trade Me, a team award for “a team that works as one”</span></li>
                     <li class="reveal"><span class="badge">2025</span> <span>Google Cloud Certified: Generative AI Leader</span></li>
-                    <li class="reveal"><span class="badge">2023</span> <span>Google Cloud Certified: Cloud Digital Leader</span></li>
                     <li class="reveal"><span class="badge">2022</span> <span data-i18n="cred.degree">BE (Hons), Software Engineering, First Class, with an AI specialisation (Victoria University of Wellington)</span></li>
                     <li class="reveal"><span class="badge">2020–21</span> <span data-i18n="cred.dean">Dean's List, Faculty of Engineering, two years running</span></li>
                 </ul>
