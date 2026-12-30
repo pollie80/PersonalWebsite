@@ -17,3 +17,6 @@
 .theme-toggle svg { display: block; }
 /* The dark theme's red is too close in brightness to the hero photo for small text. */
 :root:not([data-theme="light"]) :is(.hero .kicker, .hero .phon) { color: #ffb3b5; }
+.credit { color: var(--muted); }
+.hero .credit { margin-top: 1.5rem; font-size: .95rem; }
+.credit a { color: var(--text); font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }

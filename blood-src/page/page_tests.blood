@@ -14,6 +14,14 @@ test "every language has all of its text" {
     }
 }
 
+test "every language credits Blood in the hero and footer" {
+    for l in [Lang.En, Lang.Mi, Lang.Af] {
+        let s = State.start("")
+        s.lang = l
+        assert html_of(s).split("href=\"$BLOOD_HOME\"").len() == 3
+    }
+}
+
 test "changing language redraws the page in that language" {
     let s = State.start("")
     let c = web.Cmds.new<Msg>()

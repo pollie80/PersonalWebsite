@@ -1,6 +1,10 @@
 /// The view. The site builder runs it once for the HTML, and the browser runs it after each change.
 namespace tw
 
+priv const STRAVA: str = "https://www.strava.com/athletes/117530097"
+/// The official home page, as given by github.com/anomalyco/blood.
+priv const BLOOD_HOME: str = "https://blood-lang.org"
+
 priv struct Photo {
     file: str
     key: str
@@ -33,6 +37,14 @@ priv fn say(l: Lang, k: str, mut v: web.View<Msg>) { v.text(t(l, k)) }
 priv fn heading(l: Lang, name: str, mut v: web.View<Msg>) {
     v.p { v => v.class("kicker"); say(l, "$name.kicker", mut v) }
     v.h2 { v => say(l, "$name.title", mut v) }
+}
+
+/// Text that names Blood, with the name linked to its official site.
+priv fn credit(l: Lang, k: str, mut v: web.View<Msg>) {
+    let parts = t(l, k).split("Blood")
+    v.text(parts[0])
+    v.a(BLOOD_HOME) { v => v.text("Blood") }
+    v.text(parts[1])
 }
 
 priv fn tags(items: str, mut v: web.View<Msg>) {
@@ -169,6 +181,7 @@ priv fn draw_hero(l: Lang, mut v: web.View<Msg>) {
                 v.a("#projects") { v => v.class("btn btn-primary"); say(l, "hero.cta1", mut v) }
                 v.a("#contact") { v => v.class("btn btn-ghost"); say(l, "hero.cta2", mut v) }
             }
+            v.p { v => v.class("credit"); credit(l, "blood", mut v) }
         }
         v.p { v => v.class("photo-credit"); say(l, "hero.photo", mut v) }
     }
@@ -353,6 +366,14 @@ priv fn draw_life(l: Lang, mut v: web.View<Msg>) {
         heading(l, "life", mut v)
         v.ul { v =>
             v.class("life-grid")
+            card(l, "⚾", "life.5.t", "life.5.d", mut v)
+            v.li { v =>
+                v.class("card")
+                v.span { v => v.class("trait-icon"); v.aria_hidden(); v.text("🏃") }
+                v.h3 { v => say(l, "life.6.t", mut v) }
+                v.p { v => say(l, "life.6.d", mut v) }
+                v.p { v => v.class("links"); v.a(STRAVA) { v => say(l, "life.strava", mut v) } }
+            }
             card(l, "🏏", "life.1.t", "life.1.d", mut v)
             card(l, "🎮", "life.2.t", "life.2.d", mut v)
             card(l, "🏓", "life.3.t", "life.3.d", mut v)
@@ -423,6 +444,7 @@ priv fn draw_contact(s: State, mut v: web.View<Msg>) {
                 v.class("socials")
                 v.li { v => v.a("https://www.linkedin.com/in/tian-welgemoed") { v => v.text("LinkedIn ↗") } }
                 v.li { v => v.a("https://github.com/pollie80") { v => v.text("GitHub ↗") } }
+                v.li { v => v.a(STRAVA) { v => v.text("Strava ↗") } }
             }
         }
     }
@@ -433,7 +455,7 @@ priv fn draw_footer(l: Lang, mut v: web.View<Msg>) {
         v.class("site-footer")
         v.div { v =>
             v.class("wrap")
-            v.p { v => say(l, "footer", mut v) }
+            v.p { v => v.class("credit"); credit(l, "footer", mut v) }
             v.a("../") { v => say(l, "ui.original", mut v) }
             v.a("#top") { v => say(l, "ui.top", mut v) }
         }
