@@ -1,0 +1,101 @@
+/// What the page remembers, and what each click or browser reply does to it.
+namespace tw
+
+@derive(Copy, Eq, Show)
+pub enum Lang {
+    En
+    Mi
+    Af
+}
+
+pub fn Lang.code(l: Lang) -> str {
+    match l { .En => "en", .Mi => "mi", .Af => "af" }
+}
+
+@derive(Copy, Eq, Show)
+pub enum Msg {
+    SetLang(Lang)
+    ToggleTheme
+    ToggleMenu
+    CloseMenu
+    MenuKey
+    OpenPhoto(u8)
+    CopyEmail
+}
+
+@derive(Copy, Eq, Show)
+pub struct State {
+    pub lang: Lang
+    pub light: bool
+    pub menu: bool
+    pub photo: u8
+    pub copied: bool
+}
+
+pub const EMAIL: str = "tian.welgemoed@gmail.com"
+priv const REQ_LANG: u32 = 1
+priv const REQ_THEME: u32 = 2
+priv const REQ_COPIED: u32 = 3
+
+pub fn State.start(_saved: str) -> State {
+    State { lang: .En, light: false, menu: false, photo: 0, copied: false }
+}
+
+/// Asks the browser for the language and theme saved by either version of the site.
+pub fn init(mut _s: State, mut c: web.Cmds<Msg>) {
+    c.storage_get(REQ_LANG, "lang")
+    c.storage_get(REQ_THEME, "theme")
+}
+
+priv fn show_theme(light: bool, mut c: web.Cmds<Msg>) {
+    let name = if light { "light" } else { "dark" }
+    c.set_doc_attr("data-theme", name)
+    // blood-web reads its own key before first paint, so keep both in step.
+    c.storage_set("bw-theme", name)
+}
+
+/// Returns whether the page has to be drawn again.
+pub fn on(mut s: State, move msg: Msg, ev: web.Event, mut c: web.Cmds<Msg>) -> bool {
+    match msg {
+        .SetLang(l) => {
+            s.lang = l
+            c.storage_set("lang", l.code())
+            c.set_doc_attr("lang", l.code())
+        }
+        .ToggleTheme => {
+            s.light = !s.light
+            c.storage_set("theme", if s.light { "light" } else { "dark" })
+            show_theme(s.light, mut c)
+        }
+        .ToggleMenu => s.menu = !s.menu,
+        .CloseMenu => s.menu = false,
+        .MenuKey => {
+            if !s.menu || web.KeyEvent.parse(ev.value).key != "Escape" { return false }
+            s.menu = false
+        }
+        .OpenPhoto(i) => s.photo = i,
+        .CopyEmail => {
+            s.copied = true
+            c.clipboard_write(EMAIL)
+            c.timeout(REQ_COPIED, 1800)
+        }
+    }
+    true
+}
+
+pub fn notify(mut s: State, ev: web.HostEvent, mut c: web.Cmds<Msg>) -> bool {
+    match ev {
+        .Storage(id, val) => {
+            if id == REQ_LANG {
+                s.lang = if val == "mi" { Lang.Mi } else if val == "af" { Lang.Af } else { Lang.En }
+                c.set_doc_attr("lang", s.lang.code())
+            } else {
+                s.light = val == "light"
+                show_theme(s.light, mut c)
+            }
+            true
+        }
+        .Timeout(_) => { s.copied = false; true }
+        _ => false,
+    }
+}

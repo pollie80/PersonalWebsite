@@ -1,0 +1,40 @@
+namespace tw
+
+priv fn html_of(s: State) -> str {
+    let v = web.View.new<Msg>()
+    draw(s, mut v)
+    v.render_html(.Static)
+}
+
+test "every language has all of its text" {
+    for l in [Lang.En, Lang.Mi, Lang.Af] {
+        let s = State.start("")
+        s.lang = l
+        assert !html_of(s).contains("[missing text]")
+    }
+}
+
+test "changing language redraws the page in that language" {
+    let s = State.start("")
+    let c = web.Cmds.new<Msg>()
+    assert on(mut s, .SetLang(.Af), web.Event.empty(), mut c)
+    assert s.lang == Lang.Af
+    assert html_of(s).contains("Hallo, ek is ")
+}
+
+test "a saved language and theme are restored" {
+    let s = State.start("")
+    let c = web.Cmds.new<Msg>()
+    assert notify(mut s, .Storage(REQ_LANG, "mi"), mut c)
+    assert notify(mut s, .Storage(REQ_THEME, "light"), mut c)
+    assert s.lang == Lang.Mi && s.light
+}
+
+test "the copied label goes away" {
+    let s = State.start("")
+    let c = web.Cmds.new<Msg>()
+    assert on(mut s, .CopyEmail, web.Event.empty(), mut c)
+    assert html_of(s).contains("Copied!")
+    assert notify(mut s, .Timeout(REQ_COPIED), mut c)
+    assert !html_of(s).contains("Copied!")
+}

@@ -1,0 +1,19 @@
+/* The /blood version uses the main stylesheet with a red accent. */
+:root, :root[data-theme="dark"] {
+    --accent: #ff5a5f;
+    --accent-2: #ff9a62;
+    --accent-ink: #1a0304;
+    --glow: rgba(255, 90, 95, .16);
+    --photo-tint: linear-gradient(160deg, rgba(255, 90, 95, .5), rgba(255, 154, 98, .3) 60%, rgba(10, 13, 12, .6));
+}
+:root[data-theme="light"] {
+    --accent: #b3202a;
+    --accent-2: #b4481a;
+    --accent-ink: #ffffff;
+    --glow: rgba(179, 32, 42, .12);
+    --photo-tint: linear-gradient(160deg, rgba(179, 32, 42, .3), rgba(180, 72, 26, .2));
+}
+/* The page draws only the icon it needs, so undo the main site's hiding rule. */
+.theme-toggle svg { display: block; }
+/* The dark theme's red is too close in brightness to the hero photo for small text. */
+:root:not([data-theme="light"]) :is(.hero .kicker, .hero .phon) { color: #ffb3b5; }

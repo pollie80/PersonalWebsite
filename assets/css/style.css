@@ -410,6 +410,8 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
+    .nav { gap: 0; }
+    .nav a { padding-inline: .55rem; white-space: nowrap; }
     .traits, .life-grid { grid-template-columns: repeat(2, 1fr); }
     .project-grid { grid-template-columns: repeat(2, 1fr); }
     .about-grid { grid-template-columns: 1fr; }

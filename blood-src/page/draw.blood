@@ -1,0 +1,459 @@
+/// The view. The site builder runs it once for the HTML, and the browser runs it after each change.
+namespace tw
+
+priv struct Photo {
+    file: str
+    key: str
+    alt: str
+    wide: bool = false
+    style: str = ""
+}
+
+priv fn photos() -> Vec<Photo> {
+    [
+        Photo { file: "concert", key: "photos.concert", alt: "Stadium concert stage lit by red lasers and a huge swirling blue screen", wide: true },
+        Photo { file: "sunset", key: "photos.sunset", alt: "Orange sun setting over a rocky bay from a sandy beach" },
+        Photo { file: "plitvice", key: "photos.plitvice", alt: "Waterfalls pouring into turquoise lakes surrounded by forest" },
+        Photo { file: "split", key: "photos.split", alt: "Terracotta rooftops of a harbour city under mountains and blue sky" },
+        Photo { file: "hvar", key: "photos.hvar", alt: "Stone waterfront with a bell tower and a small boat in clear blue water" },
+        Photo { file: "naxos", key: "photos.naxos", alt: "Ancient marble doorway silhouetted against a pastel sunset sky" },
+        Photo { file: "milos", key: "photos.milos", alt: "White volcanic rock arches over deep turquoise sea" },
+        Photo { file: "philippines", key: "photos.philippines", alt: "Infinity pool above a white-sand beach lined with palm trees and turquoise sea", wide: true, style: "object-position: center 62%" },
+        Photo { file: "bali-temple", key: "photos.baliTemple", alt: "Tian in a green sarong in front of a carved stone temple gate", style: "object-position: center 60%" },
+        Photo { file: "bali-quads", key: "photos.baliQuads", alt: "Line of red quad bikes riding beside a river towards a waterfall in a jungle gorge" },
+    ]
+}
+
+priv fn img_url(file: str) -> str { "../assets/img/$file.jpg" }
+
+// ── Small pieces ─────────────────────────────────────────────────────────────
+
+priv fn say(l: Lang, k: str, mut v: web.View<Msg>) { v.text(t(l, k)) }
+
+priv fn heading(l: Lang, name: str, mut v: web.View<Msg>) {
+    v.p { v => v.class("kicker"); say(l, "$name.kicker", mut v) }
+    v.h2 { v => say(l, "$name.title", mut v) }
+}
+
+priv fn tags(items: str, mut v: web.View<Msg>) {
+    v.ul { v =>
+        v.class("tags")
+        for item in items.split("|") { v.li { v => v.text(item) } }
+    }
+}
+
+priv fn icon(d: str, mut v: web.View<Msg>) {
+    v.svg("0 0 24 24") { v => v.aria_hidden(); v.svg_path(d) }
+}
+
+priv fn card(l: Lang, emoji: str, title: str, body: str, mut v: web.View<Msg>) {
+    v.li { v =>
+        v.class("card")
+        v.span { v => v.class("trait-icon"); v.aria_hidden(); v.text(emoji) }
+        v.h3 { v => say(l, title, mut v) }
+        v.p { v => say(l, body, mut v) }
+    }
+}
+
+priv fn section(id: str, mut v: web.View<Msg>, body: (mut web.View<Msg>) -> ()) {
+    v.section { v =>
+        v.class("section")
+        v.id(id)
+        v.div { v => v.class("wrap"); body(mut v) }
+    }
+}
+
+// ── Sections ─────────────────────────────────────────────────────────────────
+
+priv fn nav_link(l: Lang, id: str, mut v: web.View<Msg>) {
+    v.a("#$id") { v => v.on_click(.CloseMenu); say(l, "nav.$id", mut v) }
+}
+
+priv fn lang_button(s: State, l: Lang, label: str, title: str, mut v: web.View<Msg>) {
+    v.button { v =>
+        v.type_attr("button")
+        v.title_attr(title)
+        v.aria("pressed", if s.lang == l { "true" } else { "false" })
+        v.on_click(.SetLang(l))
+        v.text(label)
+    }
+}
+
+priv fn draw_header(s: State, mut v: web.View<Msg>) {
+    let l = s.lang
+    v.a("#main") { v => v.class("skip"); say(l, "ui.skip", mut v) }
+    v.header { v =>
+        v.class("site-header scrolled")
+        v.id("top")
+        v.on_keydown(.MenuKey)
+        v.div { v =>
+            v.class("bar")
+            v.a("#top") { v =>
+                v.class("logo")
+                v.aria_label("Tian Welgemoed")
+                v.text("TW")
+                v.span { v => v.text(".") }
+            }
+            v.nav { v =>
+                v.class(if s.menu { "nav open" } else { "nav" })
+                v.id("nav")
+                v.aria_label("Primary")
+                for id in ["about", "work", "ai", "skills", "projects", "contact"] { nav_link(l, id, mut v) }
+            }
+            v.div { v =>
+                v.class("controls")
+                v.div { v =>
+                    v.class("lang")
+                    v.role("group")
+                    v.aria_label(t(l, "ui.language"))
+                    lang_button(s, .En, "EN", "English", mut v)
+                    lang_button(s, .Mi, "MI", "Te Reo Māori", mut v)
+                    lang_button(s, .Af, "AF", "Afrikaans", mut v)
+                }
+                v.button { v =>
+                    v.type_attr("button")
+                    v.class("icon-btn theme-toggle")
+                    v.aria_label(t(l, "ui.theme"))
+                    v.on_click(.ToggleTheme)
+                    if s.light {
+                        v.svg("0 0 24 24") { v =>
+                            v.aria_hidden()
+                            v.svg_circle { v => v.attr("cx", "12"); v.attr("cy", "12"); v.attr("r", "4") }
+                            v.svg_path("M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4")
+                        }
+                    } else {
+                        icon("M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z", mut v)
+                    }
+                }
+                v.button { v =>
+                    v.type_attr("button")
+                    v.class("icon-btn menu-toggle")
+                    v.aria("controls", "nav")
+                    v.aria("expanded", if s.menu { "true" } else { "false" })
+                    v.aria_label(t(l, "ui.menu"))
+                    v.on_click(.ToggleMenu)
+                    icon("M4 7h16M4 12h16M4 17h16", mut v)
+                }
+            }
+        }
+    }
+}
+
+priv fn draw_hero(l: Lang, mut v: web.View<Msg>) {
+    v.section { v =>
+        v.class("hero")
+        v.div { v => v.class("hero-bg"); v.aria_hidden() }
+        v.div { v =>
+            v.class("wrap hero-inner")
+            v.p { v =>
+                v.class("kicker")
+                v.span { v => v.class("dot") }
+                v.span { v => say(l, "hero.status", mut v) }
+            }
+            v.h1 { v =>
+                v.class("hero-title")
+                say(l, "hero.title.a", mut v)
+                v.span { v => v.class("name"); v.text("Tian") }
+                say(l, "hero.title.b", mut v)
+            }
+            v.p { v =>
+                v.class("say")
+                v.span { v => say(l, "hero.say", mut v) }
+                v.text(" ")
+                v.span { v => v.class("phon"); v.attr("lang", "en"); v.text("/ tee-ahn /") }
+            }
+            v.p { v => v.class("hero-role"); say(l, "hero.role", mut v) }
+            v.p { v => v.class("hero-lede"); say(l, "hero.lede", mut v) }
+            v.div { v =>
+                v.class("cta")
+                v.a("#projects") { v => v.class("btn btn-primary"); say(l, "hero.cta1", mut v) }
+                v.a("#contact") { v => v.class("btn btn-ghost"); say(l, "hero.cta2", mut v) }
+            }
+        }
+        v.p { v => v.class("photo-credit"); say(l, "hero.photo", mut v) }
+    }
+}
+
+priv fn stat(l: Lang, big: str, sup: str, k: str, mut v: web.View<Msg>) {
+    v.div { v =>
+        v.dt { v =>
+            v.text(big)
+            if !sup.is_empty() { v.sup { v => v.text(sup) } }
+        }
+        v.dd { v => say(l, k, mut v) }
+    }
+}
+
+priv fn draw_about(l: Lang, mut v: web.View<Msg>) {
+    section("about", mut v) { v =>
+        heading(l, "about", mut v)
+        v.div { v =>
+            v.class("about-grid")
+            v.div { v =>
+                v.class("about-copy")
+                v.p { v => say(l, "about.p1", mut v) }
+                v.p { v => say(l, "about.p2", mut v) }
+            }
+            v.dl { v =>
+                v.class("stats")
+                stat(l, "1", "st", "stat.honours", mut v)
+                stat(l, "2×", "", "stat.dean", mut v)
+                stat(l, "4×", "", "stat.incident", mut v)
+                stat(l, "14", "", "stat.age", mut v)
+            }
+        }
+        v.ul { v =>
+            v.class("traits")
+            card(l, "⚡", "trait.1.t", "trait.1.d", mut v)
+            card(l, "🎯", "trait.2.t", "trait.2.d", mut v)
+            card(l, "😄", "trait.3.t", "trait.3.d", mut v)
+            card(l, "🤝", "trait.4.t", "trait.4.d", mut v)
+        }
+    }
+}
+
+priv fn job(l: Lang, when: str, key: str, at: str, stack: str, mut v: web.View<Msg>) {
+    v.li { v =>
+        v.span { v => v.class("when"); v.text(when) }
+        v.h3 { v =>
+            v.span { v => say(l, "work.$key.role", mut v) }
+            if !at.is_empty() {
+                v.text(" ")
+                v.span { v => v.class("at"); v.text("@ $at") }
+            }
+        }
+        v.p { v => say(l, "work.$key.d", mut v) }
+        if !stack.is_empty() { tags(stack, mut v) }
+    }
+}
+
+priv fn draw_work(l: Lang, mut v: web.View<Msg>) {
+    let now = t(l, "work.now")
+    section("work", mut v) { v =>
+        heading(l, "work", mut v)
+        v.ol { v =>
+            v.class("timeline")
+            job(l, "2026 · $now", "motors", "Trade Me", "C# / .NET|TypeScript|Angular|GCP|Claude Code", mut v)
+            job(l, "2022 · 2026", "1", "Trade Me", "C# / .NET|GCP|AWS|Terraform|OpenSearch|New Relic|Splunk", mut v)
+            job(l, "2021 · 2022", "2", "Trade Legion", "React|TypeScript|Firebase", mut v)
+            job(l, "2021 · 2022", "3", "ANZ", "Java|DevOps|Test automation|Dynatrace", mut v)
+            job(l, "2017 · 2021", "4", "", "", mut v)
+        }
+    }
+}
+
+priv fn draw_ai(l: Lang, mut v: web.View<Msg>) {
+    section("ai", mut v) { v =>
+        heading(l, "ai", mut v)
+        v.p { v => v.class("section-lede"); say(l, "ai.lede", mut v) }
+        v.div { v =>
+            v.class("agent-grid")
+            for n in ["1", "2", "3", "4"] {
+                v.article { v =>
+                    v.class("card")
+                    v.h3 { v => say(l, "ai.$n.t", mut v) }
+                    v.p { v => say(l, "ai.$n.d", mut v) }
+                }
+            }
+        }
+    }
+}
+
+priv fn skill(l: Lang, k: str, items: str, wide: bool, mut v: web.View<Msg>) {
+    v.div { v =>
+        v.class(if wide { "card span" } else { "card" })
+        v.h3 { v => say(l, k, mut v) }
+        tags(items, mut v)
+    }
+}
+
+priv fn cred(year: str, text: str, mut v: web.View<Msg>) {
+    v.li { v =>
+        v.span { v => v.class("badge"); v.text(year) }
+        v.text(" ")
+        v.span { v => v.text(text) }
+    }
+}
+
+priv fn draw_skills(l: Lang, mut v: web.View<Msg>) {
+    section("skills", mut v) { v =>
+        heading(l, "skills", mut v)
+        v.div { v =>
+            v.class("skill-grid")
+            skill(l, "skills.ai", "Claude Code|Skills & plugins|Subagents|Hooks|MCP|Guardrails|Human approval|Semantic search", true, mut v)
+            skill(l, "skills.lang", "C#|Python|TypeScript|JavaScript|Java|SQL|HTML / CSS", false, mut v)
+            skill(l, "skills.cloud", "Google Cloud|AWS|Terraform|Docker|CI/CD", false, mut v)
+            skill(l, "skills.obs", "New Relic|Splunk|Dynatrace", false, mut v)
+            skill(l, "skills.data", ".NET|Angular|React|OpenSearch|PostgreSQL|SQL Server|Redis", false, mut v)
+        }
+        v.h3 { v => v.class("subhead"); say(l, "skills.creds", mut v) }
+        v.ul { v =>
+            v.class("creds")
+            cred("2026", t(l, "cred.award"), mut v)
+            cred("2025", "Google Cloud Certified: Generative AI Leader", mut v)
+            cred("2022", t(l, "cred.degree"), mut v)
+            cred("2020–21", t(l, "cred.dean"), mut v)
+        }
+    }
+}
+
+priv fn links(l: Lang, live_key: str, live: str, code: str, mut v: web.View<Msg>) {
+    v.div { v =>
+        v.class("links")
+        if !live.is_empty() { v.a(live) { v => say(l, live_key, mut v) } }
+        if !code.is_empty() { v.a(code) { v => say(l, "ui.code", mut v) } }
+    }
+}
+
+priv fn project(l: Lang, class: str, meta: str, name: str, k: str, live: str, code: str, mut v: web.View<Msg>) {
+    v.article { v =>
+        v.class(class)
+        v.p { v => v.class("project-meta"); v.text(meta) }
+        v.h3 { v => v.text(name) }
+        v.p { v => say(l, k, mut v) }
+        links(l, "ui.live", live, code, mut v)
+    }
+}
+
+priv fn draw_projects(l: Lang, mut v: web.View<Msg>) {
+    section("projects", mut v) { v =>
+        heading(l, "projects", mut v)
+        v.div { v =>
+            v.class("project-grid")
+            v.article { v =>
+                v.class("card project showcase")
+                v.a("https://pollie80.github.io/long-light/") { v =>
+                    v.class("showcase-media")
+                    v.aria_label("Play Long Light")
+                    v.img(img_url("long-light"), "A small rowing boat with a lit lantern on still water under a pink and violet sunset") { v =>
+                        v.width_attr("1200")
+                        v.height_attr("675")
+                        v.attr("loading", "lazy")
+                    }
+                }
+                v.div { v =>
+                    v.class("showcase-body")
+                    v.p { v => v.class("project-meta"); v.text("Three.js · GLSL · WebRTC") }
+                    v.h3 { v => v.text("Long Light") }
+                    v.p { v => say(l, "p.longlight", mut v) }
+                    links(l, "ui.play", "https://pollie80.github.io/long-light/", "https://github.com/pollie80/long-light", mut v)
+                }
+            }
+            project(l, "card project featured", "C# · Swift · Python", "Helpful Apps", "p.helpful", "", "https://github.com/pollie80/helpful-apps", mut v)
+            project(l, "card project", "Python · Web", "Wordle Solver", "p.wordle", "https://pythonwordlesolver.web.app", "https://github.com/pollie80/Wordle-Solver", mut v)
+            project(l, "card project", "JavaScript", "The Worst Game Ever", "p.worst", "https://pollie80.github.io/WorstGameEver/", "https://github.com/pollie80/WorstGameEver", mut v)
+            project(l, "card project", "React · GitHub API", "GitHub Portfolio", "p.portfolio", "https://my-portfolio-g20poe1if-pollie80.vercel.app/", "", mut v)
+            project(l, "card project", "Python · Discord", "Question of the Day Bot", "p.discord", "", "https://github.com/Tian-Personal/discord-bot", mut v)
+        }
+    }
+}
+
+priv fn draw_life(l: Lang, mut v: web.View<Msg>) {
+    section("life", mut v) { v =>
+        heading(l, "life", mut v)
+        v.ul { v =>
+            v.class("life-grid")
+            card(l, "🏏", "life.1.t", "life.1.d", mut v)
+            card(l, "🎮", "life.2.t", "life.2.d", mut v)
+            card(l, "🏓", "life.3.t", "life.3.d", mut v)
+            card(l, "📷", "life.4.t", "life.4.d", mut v)
+        }
+    }
+}
+
+priv fn draw_photos(s: State, mut v: web.View<Msg>) {
+    let l = s.lang
+    let all = photos()
+    section("photos", mut v) { v =>
+        heading(l, "photos", mut v)
+        v.p { v => v.class("section-lede"); say(l, "photos.lede", mut v) }
+        v.div { v =>
+            v.class("gallery")
+            for i in 0..all.len() {
+                let p = all[i]
+                v.button { v =>
+                    v.type_attr("button")
+                    v.class(if p.wide { "shot wide" } else { "shot" })
+                    v.on_click(.OpenPhoto(i.to_u8()))
+                    v.client_dialog_open("lightbox")
+                    v.img(img_url(p.file), p.alt) { v =>
+                        v.attr("loading", "lazy")
+                        if !p.style.is_empty() { v.style_attr(p.style) }
+                    }
+                    v.span { v => v.class("cap"); say(l, p.key, mut v) }
+                }
+            }
+        }
+        let open = all[s.photo.to_u64()]
+        v.dialog { v =>
+            v.class("lightbox")
+            v.id("lightbox")
+            v.attr("closedby", "any")
+            v.button { v =>
+                v.type_attr("button")
+                v.class("icon-btn lb-close")
+                v.aria_label(t(l, "ui.close"))
+                v.client_dialog_close("lightbox")
+                icon("M6 6l12 12M18 6L6 18", mut v)
+            }
+            v.img(img_url(open.file), open.alt) { v => v.attr("loading", "lazy") }
+            v.p { v => v.class("lb-cap"); say(l, open.key, mut v) }
+        }
+    }
+}
+
+priv fn draw_contact(s: State, mut v: web.View<Msg>) {
+    let l = s.lang
+    section("contact", mut v) { v =>
+        v.div { v =>
+            v.class("contact-card")
+            heading(l, "contact", mut v)
+            v.p { v => say(l, "contact.p", mut v) }
+            v.div { v =>
+                v.class("cta")
+                v.a("mailto:$EMAIL") { v => v.class("btn btn-primary"); say(l, "contact.email", mut v) }
+                v.button { v =>
+                    v.type_attr("button")
+                    v.class("btn btn-ghost")
+                    v.on_click(.CopyEmail)
+                    say(l, if s.copied { "contact.copied" } else { "contact.copy" }, mut v)
+                }
+            }
+            v.ul { v =>
+                v.class("socials")
+                v.li { v => v.a("https://www.linkedin.com/in/tian-welgemoed") { v => v.text("LinkedIn ↗") } }
+                v.li { v => v.a("https://github.com/pollie80") { v => v.text("GitHub ↗") } }
+            }
+        }
+    }
+}
+
+priv fn draw_footer(l: Lang, mut v: web.View<Msg>) {
+    v.footer { v =>
+        v.class("site-footer")
+        v.div { v =>
+            v.class("wrap")
+            v.p { v => say(l, "footer", mut v) }
+            v.a("../") { v => say(l, "ui.original", mut v) }
+            v.a("#top") { v => say(l, "ui.top", mut v) }
+        }
+    }
+}
+
+pub fn draw(s: State, mut v: web.View<Msg>) {
+    let l = s.lang
+    draw_header(s, mut v)
+    v.main_el { v =>
+        v.id("main")
+        draw_hero(l, mut v)
+        draw_about(l, mut v)
+        draw_work(l, mut v)
+        draw_ai(l, mut v)
+        draw_skills(l, mut v)
+        draw_projects(l, mut v)
+        draw_life(l, mut v)
+        draw_photos(s, mut v)
+        draw_contact(s, mut v)
+    }
+    draw_footer(l, mut v)
+}

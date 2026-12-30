@@ -1,0 +1,13 @@
+/// Writes the finished page, its WebAssembly and its styles to a folder.
+Package {
+    name: "twsite"
+    src: "."
+    entry: "twsite.main"
+    deps: [
+        Dep { name: "web", caps: [] }
+        Dep { name: "web_build", caps: [.Fs, .Stdio] }
+        Dep { name: "tw", caps: [] }
+    ]
+    caps: [.Fs, .Stdio, .Env]
+    test_caps: []
+}

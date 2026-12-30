@@ -1,0 +1,49 @@
+/// Writes the page to the folder in the first argument. Run it from blood-src.
+namespace twsite
+
+priv const HOME: str = "https://pollie80.github.io/PersonalWebsite/"
+
+priv fn build(out_dir: str) needs { std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let site = web_build.Site.for_subpath(out_dir, "/PersonalWebsite/blood")
+    site.runtime_file = ".blood-web/js/blood-dom.min.js"
+    let css = site.add_asset("blood.css", "blood.css")?
+    let wasm = site.add_asset("page.wasm", "target/page.wasm")?
+
+    let v = web.View.new<web.NoMsg>()
+    v.island_of<web.NoMsg, tw.State, tw.Msg>(
+        web.IslandSpec { name: "page", src: wasm, trigger: .Load },
+        tw.State.start,
+        tw.draw,
+    )
+
+    let h = web.Head.new("Tian Welgemoed | Written in Blood")
+    h.description = "Tian Welgemoed's personal site, rewritten in the Blood programming language."
+    // The main site has the same content, so search engines should list that one.
+    h.canonical = HOME
+    h.theme_color = "#0a0d0c"
+    h.color_scheme = "dark light"
+    h.theme_init = true
+    h.favicon_svg("../assets/img/favicon.svg")
+    h.links.push(web.LinkTag { rel: "preconnect", href: "https://fonts.googleapis.com" })
+    h.links.push(web.LinkTag { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: true })
+    h.stylesheet("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap")
+    h.stylesheet("../assets/css/style.css")
+    h.stylesheet(css)
+    h.og = web.OgMeta { url: "${HOME}blood/", image: "${HOME}assets/img/forest.jpg" }
+
+    site.add_page("/", web.Document.from_view(move h, v))
+    std.sys.Stdio.write_out(site.build()?.format_table())?
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        let args = std.os.args()
+        if args.is_empty() {
+            std.sys.Stdio.eprintln("usage: site-build OUT_DIR")
+            return 2
+        }
+        try { build(args[0])?; 0u8 } catch {
+            e => { std.sys.Stdio.eprintln("build failed: $e"); 1u8 }
+        }
+    }
+}
